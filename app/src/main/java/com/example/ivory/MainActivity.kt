@@ -13,6 +13,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import dagger.hilt.android.AndroidEntryPoint
@@ -28,6 +31,7 @@ import com.example.ivory.ui.theme.screen.auth.getDetails.GetDetailsScreen
 import com.example.ivory.ui.theme.screen.auth.login.LoginScreen
 import com.example.ivory.ui.theme.screen.auth.signUp.SignUpScreen
 import com.example.ivory.ui.theme.screen.auth.SplashScreen
+import com.example.ivory.viewModels.auth.EmailVerificationViewModel
 import com.google.firebase.auth.FirebaseAuth
 
 @AndroidEntryPoint
@@ -39,6 +43,8 @@ class MainActivity : ComponentActivity() {
             IvoryTheme {
                 var appStage by rememberSaveable { mutableStateOf(AppStage.SPLASH) }
                 var verificationEmail by rememberSaveable { mutableStateOf("") }
+                val viewModel: EmailVerificationViewModel = hiltViewModel()
+                val uiState by viewModel.uiState.collectAsStateWithLifecycle()
                 when (appStage) {
                     AppStage.SPLASH -> SplashScreen(
                         onLoadingComplete = {
@@ -76,8 +82,16 @@ class MainActivity : ComponentActivity() {
 
                     AppStage.EMAIL_VERIFICATION -> EmailVerificationScreen(
                         email = verificationEmail,
-                        onVerified = { appStage = AppStage.EMAIL_VERIFIED },
-                        onBackToLogin = { appStage = AppStage.LOGIN }
+                        isLoading = uiState.isLoading,
+                        onResendClick = {
+                            viewModel.resendEmail()
+                        },
+                        onVerifiedClick = {
+                            viewModel.checkVerification()
+                        },
+                        onBackToLoginClick = {
+                            // navigate back to login
+                        }
                     )
 
                     AppStage.EMAIL_VERIFIED -> EmailVerifiedScreen(

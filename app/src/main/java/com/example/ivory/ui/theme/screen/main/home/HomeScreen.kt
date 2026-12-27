@@ -24,7 +24,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.ivory.viewModels.main.HomeViewModel
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 
-@Composable
+    @Composable
 fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
@@ -46,7 +46,7 @@ fun HomeScreen(
 
         item {
             Column(
-                modifier = Modifier
+                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(
                         top = 12.dp,

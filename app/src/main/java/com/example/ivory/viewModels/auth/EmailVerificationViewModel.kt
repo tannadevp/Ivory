@@ -19,6 +19,7 @@ class EmailVerificationViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(EmailVerificationUiState(email = ""))
     val uiState: StateFlow<EmailVerificationUiState> = _uiState.asStateFlow()
 
+
     fun setEmail(email: String) {
         if (_uiState.value.email != email) _uiState.value = EmailVerificationUiState(email)
     }

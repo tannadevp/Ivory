@@ -19,13 +19,10 @@ data class ModerationResponseDto(
     val anyFlagged: Boolean,
 
     val rating: RatingDto,
-
     val suggestion: SuggestionDto?
 )
 
 data class RatingDto(
-
-    @SerializedName("ageRating")
     val ageRating: String,
 
     @SerializedName("is_sensitive")
