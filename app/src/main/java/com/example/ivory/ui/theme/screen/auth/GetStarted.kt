@@ -1,6 +1,7 @@
 package com.example.ivory.ui.theme.screen.auth
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -22,7 +23,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -37,6 +37,7 @@ fun GetStartedScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .background(Color(0xFFFFFCF8))
             .padding(horizontal = 28.dp, vertical = 32.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
@@ -45,14 +46,11 @@ fun GetStartedScreen(
         Surface(
             modifier = Modifier.size(88.dp),
             shape = CircleShape,
-            color = Color(0xFFE9DFFF), // Light purple
-            border = androidx.compose.foundation.BorderStroke(
-                1.dp,
-                Color(0xFFD2C1F0)
-            )
+            color = Color(0xFFFFF9F1),
+            border = BorderStroke(1.dp, Color(0xFFE9DDCE))
         ) {
             androidx.compose.foundation.Image(
-                painter = painterResource(R.drawable.logo),
+                painter = painterResource(R.drawable.ic_ivory_logo),
                 contentDescription = "Ivory logo",
                 contentScale = ContentScale.Fit
             )
@@ -62,23 +60,21 @@ fun GetStartedScreen(
 
         Text(
             text = "A safer place\nto share.",
-            color = Color(0xFF35234F), // Dark purple
+            color = Color(0xFF332A23),
             fontSize = 34.sp,
             lineHeight = 41.sp,
-            fontWeight = FontWeight.Bold,
-            textAlign = TextAlign.Center,
-            fontFamily = FontFamily.SansSerif
+            fontWeight = FontWeight.ExtraBold,
+            textAlign = TextAlign.Center
         )
 
         Spacer(Modifier.height(14.dp))
 
         Text(
             text = "Share what matters, with a moment to pause and reflect before your post goes live.",
-            color = Color(0xFF756681), // Muted purple-gray
+            color = Color(0xFF796C60),
             fontSize = 16.sp,
             lineHeight = 24.sp,
-            textAlign = TextAlign.Center,
-            fontFamily = FontFamily.SansSerif
+            textAlign = TextAlign.Center
         )
 
         Spacer(Modifier.height(42.dp))
@@ -88,16 +84,15 @@ fun GetStartedScreen(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF6C4AB6), // Purple button
-                contentColor = Color.White
+                containerColor = Color(0xFF4A382B),
+                contentColor = Color(0xFFFFFCF8)
             )
         ) {
             Text(
                 text = "Create an account",
                 modifier = Modifier.padding(vertical = 8.dp),
                 fontWeight = FontWeight.SemiBold,
-                fontSize = 16.sp,
-                fontFamily = FontFamily.SansSerif
+                fontSize = 16.sp
             )
         }
 
@@ -109,15 +104,13 @@ fun GetStartedScreen(
         ) {
             Text(
                 "Already have an account? ",
-                color = Color(0xFF756681),
-                fontFamily = FontFamily.SansSerif
+                color = Color(0xFF796C60)
             )
 
             Text(
                 "Log in",
-                color = Color(0xFF6C4AB6),
-                fontWeight = FontWeight.Bold,
-                fontFamily = FontFamily.SansSerif
+                color = Color(0xFF4A382B),
+                fontWeight = FontWeight.Bold
             )
         }
     }

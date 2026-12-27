@@ -40,8 +40,7 @@ class FeedStore @Inject constructor() {
 
                 ageRating = result.rating.ageRating,
 
-                isSensitive = result.rating.isSensitive ||
-                        result.anyFlagged,
+                isSensitive = result.rating.isSensitive || result.anyFlagged,
 
                 reason = result.rating.warningReason
                     .takeIf { it.isNotBlank() }

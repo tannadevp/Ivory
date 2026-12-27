@@ -31,24 +31,83 @@ fun LoginScreen(
     viewModel: LoginViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
     LaunchedEffect(uiState.signedInEmail) {
         uiState.signedInEmail?.let { email ->
-            if (uiState.requiresEmailVerification) onEmailVerification(email) else onLogIn()
+            if (uiState.requiresEmailVerification) {
+                onEmailVerification(email)
+            } else {
+                onLogIn()
+            }
         }
     }
+
     AuthPage {
-        AuthTitle("Welcome back", "Log in to continue to Ivory.")
-        AuthTextField(uiState.email, viewModel::updateEmail, "Email")
-        AuthTextField(uiState.password, viewModel::updatePassword, "Password", isPassword = true)
-        uiState.errorMessage?.let { Text(it, color = Color(0xFFFF8080), modifier = Modifier.fillMaxWidth()) }
-        TextButton(onClick = onForgotPassword, modifier = Modifier.fillMaxWidth()) { Text("Forgot password?", color = AuthAccent) }
+        AuthTitle(
+            "Welcome back",
+            "Log in to continue to Ivory."
+        )
+
+        AuthTextField(
+            uiState.email,
+            viewModel::updateEmail,
+            "Email"
+        )
+
+        AuthTextField(
+            uiState.password,
+            viewModel::updatePassword,
+            "Password",
+            isPassword = true
+        )
+
+        uiState.errorMessage?.let {
+            Text(
+                it,
+                color = Color(0xFFE05252),
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+
+        TextButton(
+            onClick = onForgotPassword,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                "Forgot password?",
+                color = Color(0xFF7C3AED)
+            )
+        }
+
         Spacer(Modifier.height(8.dp))
+
         Button(
             onClick = viewModel::logIn,
             enabled = !uiState.isLoading,
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(containerColor = AuthAccent)
-        ) { if (uiState.isLoading) CircularProgressIndicator(color = Color.White) else Text("Log in") }
-        TextButton(onClick = onSignUp) { Text("New to Ivory? Create an account", color = Color.White) }
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF8B5CF6)
+            )
+        ) {
+            if (uiState.isLoading) {
+                CircularProgressIndicator(
+                    color = Color.White
+                )
+            } else {
+                Text(
+                    "Log in",
+                    color = Color.White
+                )
+            }
+        }
+
+        TextButton(
+            onClick = onSignUp
+        ) {
+            Text(
+                "New to Ivory? Create an account",
+                color = Color(0xFF7C3AED)
+            )
+        }
     }
 }
